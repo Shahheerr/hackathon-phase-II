@@ -1,114 +1,225 @@
-# Todo CLI Application
+# TaskFlow - Full-Stack Todo Application
 
-A Phase I In-Memory Python Console Todo App that allows users to manage their tasks through a clean menu-driven interface.
+A modern, production-ready task management application built with Next.js 15, FastAPI, and Neon PostgreSQL. This is a Phase II implementation featuring user authentication, multi-tenancy, and premium UI design.
 
-## Features
+![Phase II Badge](https://img.shields.io/badge/Phase-II-indigo)
+![Next.js](https://img.shields.io/badge/Next.js-15+-black)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-blue)
+![Better Auth](https://img.shields.io/badge/Auth-Better%20Auth-purple)
 
-- Add tasks with title and optional description
-- View all tasks with their completion status
-- Update task details (title and description)
-- Delete tasks
-- Mark tasks as complete/incomplete with toggle functionality
+## 🌟 Features
 
-## Requirements
+### Authentication & Security
+- ✅ Secure signup/login with Better Auth
+- ✅ JWT-based session management (24-hour expiry)
+- ✅ httpOnly cookies for XSS protection
+- ✅ Shared secret (BETTER_AUTH_SECRET) for token verification
 
+### Task Management (CRUD)
+- ✅ Create tasks with title and optional description
+- ✅ Read user-specific tasks with pagination
+- ✅ Update task title, description, and completion status
+- ✅ Delete tasks permanently
+- ✅ Filter by All/Active/Completed
+
+### Multi-Tenancy
+- ✅ Complete user isolation - users only see their own tasks
+- ✅ All queries filtered by user_id
+- ✅ Unauthorized access returns 401/404
+
+### Premium UI Design
+- ✅ Glassmorphism effects
+- ✅ Gradient backgrounds and text
+- ✅ Smooth animations and transitions
+- ✅ Responsive design
+- ✅ Progress tracking with stats
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework:** Next.js 15+ (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **State Management:** React Query, React Context
+- **Authentication:** Better Auth Client
+
+### Backend
+- **Framework:** FastAPI (Python 3.12+)
+- **ORM:** SQLModel
+- **Validation:** Pydantic v2
+- **Authentication:** PyJWT, Passlib (bcrypt)
+
+### Database
+- **Database:** Neon Serverless PostgreSQL
+- **Migrations:** SQLModel auto-migration
+
+## 📁 Project Structure
+
+```
+/
+├── frontend/                 # Next.js application
+│   ├── src/
+│   │   ├── app/             # App Router pages
+│   │   │   ├── (auth)/      # Login/Signup pages
+│   │   │   ├── (dashboard)/ # Protected dashboard
+│   │   │   └── api/         # API routes (proxy)
+│   │   ├── components/      # React components
+│   │   ├── contexts/        # React contexts
+│   │   └── lib/             # Utilities and API client
+│   └── package.json
+│
+├── backend/                  # FastAPI application
+│   ├── src/
+│   │   ├── api/             # API endpoints
+│   │   ├── database/        # Database config
+│   │   ├── middleware/      # Auth middleware
+│   │   ├── models/          # SQLModel models
+│   │   ├── repositories/    # Data access layer
+│   │   ├── services/        # Business logic
+│   │   └── main.py          # FastAPI app
+│   └── pyproject.toml
+│
+└── specs/                    # SDD documentation
+```
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+
 - Python 3.12+
-- UV package manager (optional, for dependency management)
+- UV package manager (recommended) or pip
+- Neon PostgreSQL database
 
-## Installation
-
-1. Clone the repository
-2. Install the package:
-   ```bash
-   pip install -e .
-   ```
-
-   Or if using UV:
-   ```bash
-   uv sync
-   uv run todo
-   ```
-
-## Usage
-
-Run the application:
+### 1. Clone and Setup Environment
 
 ```bash
-todo
+# Clone the repository
+git clone <repository-url>
+cd Hackathon-II
+
+# Copy environment files
+cp .env.example .env
 ```
 
-Or directly with Python:
+### 2. Configure Environment Variables
+
+Edit `.env` with your credentials:
+
+```env
+# Backend Environment Variables
+DATABASE_URL="postgresql://username:password@host:5432/database?sslmode=require"
+BETTER_AUTH_SECRET="your-super-secret-jwt-key-minimum-32-characters"
+
+# Frontend Environment Variables
+NEXT_PUBLIC_API_URL="http://localhost:8000"
+NEXT_PUBLIC_BETTER_AUTH_URL="http://localhost:3000"
+```
+
+Also create `frontend/.env.local`:
+```env
+DATABASE_URL="postgresql://username:password@host:5432/database?sslmode=require"
+BETTER_AUTH_SECRET="your-super-secret-jwt-key-minimum-32-characters"
+BACKEND_URL="http://localhost:8000"
+```
+
+### 3. Setup Backend
 
 ```bash
-python -m src.cli.todo_cli
+cd backend
+
+# Install dependencies with UV (recommended)
+uv sync
+
+# Or with pip
+pip install -r requirements.txt
+
+# Run the server
+uvicorn src.main:app --reload --port 8000
 ```
 
-## Architecture
-
-The application follows a Service-Oriented Architecture with clear separation of concerns:
-
-- **Models**: Located in `src/models/` - Contains data models (e.g., Task)
-- **Services**: Located in `src/services/` - Contains business logic (e.g., TaskService)
-- **Repositories**: Located in `src/repositories/` - Contains data access layer (e.g., InMemoryTaskRepository)
-- **Utils**: Located in `src/utils/` - Contains utility functions (e.g., validation)
-- **CLI**: Located in `src/cli/` - Contains user interface logic (e.g., TodoCLI)
-
-## File Structure
-
-```
-src/
-├── models/
-│   └── task.py                    # Task model with id, title, description, completed, timestamps
-├── services/
-│   └── task_service.py           # Business logic for task operations using repository pattern
-├── repositories/
-│   └── in_memory_task_repository.py  # In-memory storage with repository interface
-├── utils/
-│   └── validation.py             # Validation utilities for input checking
-└── cli/
-    └── todo_cli.py               # Menu-driven CLI interface for user interaction
-
-tests/
-├── unit/
-│   ├── models/
-│   ├── services/
-│   ├── repositories/
-│   └── utils/
-└── integration/
-    └── cli/
-```
-
-## Development
-
-This project uses:
-- Type hints for better code quality and IDE support
-- Black for code formatting
-- MyPy for type checking
-- Flake8 for linting
-
-### Running Tests
+### 4. Setup Frontend
 
 ```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+```
+
+### 5. Initialize Database
+
+For Better Auth, run the SQL schema in your Neon database:
+```sql
+-- Located at frontend/schema.sql
+```
+
+## 📖 API Documentation
+
+Once the backend is running, access the interactive API documentation:
+
+- **Swagger UI:** http://localhost:8000/docs
+- **ReDoc:** http://localhost:8000/redoc
+
+### Key Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/v1/signup` | Create new user |
+| POST | `/api/v1/login` | Authenticate user |
+| GET | `/api/v1/tasks` | Get user's tasks |
+| POST | `/api/v1/tasks` | Create new task |
+| PATCH | `/api/v1/tasks/{id}` | Update task |
+| DELETE | `/api/v1/tasks/{id}` | Delete task |
+| GET | `/api/health` | Health check |
+
+## ✅ Success Criteria
+
+- [x] **Successful Build:** Both frontend and backend pass linting and build
+- [x] **End-to-End Flow:** User can register, login, create tasks, refresh and see tasks
+- [x] **Security Validation:** API without token returns 401
+- [x] **Database Integrity:** Tasks correctly mapped to user_id
+- [x] **Swagger Documentation:** Available at /docs
+
+## 🧪 Testing
+
+### Frontend
+```bash
+cd frontend
+npm test
+```
+
+### Backend
+```bash
+cd backend
 pytest
 ```
 
-### Building
+## 📊 Non-Functional Requirements
 
-```bash
-pip install -e .
-```
+- **Performance:** Auth/CRUD requests respond in <500ms (95th percentile)
+- **Persistence:** Data survives server restarts (Neon PostgreSQL)
+- **Type Safety:** 100% TypeScript coverage (frontend), strict Python type hints (backend)
 
-## Technologies Used
+## 🔒 Security Features
 
-- Python 3.12+
-- Dataclasses for models
-- Type hints for type safety
-- In-memory storage (with repository pattern for future DB integration)
-- Standard library only (no external dependencies)
+1. **JWT Tokens:** Signed with BETTER_AUTH_SECRET, 24-hour expiry
+2. **Password Hashing:** bcrypt with salt
+3. **CORS:** Restricted to authorized frontend origin
+4. **XSS Protection:** httpOnly cookies for session
+5. **User Isolation:** All queries filtered by user_id
 
-## Future Enhancements
+## 📝 License
 
-- Database integration (Phase II)
-- Web API (Phase II)
-- Authentication (Phase II)
-- Advanced filtering and search (Phase III)
+MIT License - see LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- [Next.js](https://nextjs.org/)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [Better Auth](https://better-auth.com/)
+- [Neon](https://neon.tech/)
+- [Tailwind CSS](https://tailwindcss.com/)

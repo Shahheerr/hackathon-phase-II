@@ -208,3 +208,40 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Agent Skills
+
+This project now includes reusable agent skills for automating development tasks across the technical stack. These skills are stored in the `.claude/skills/` directory and follow the Anthropic skills format.
+
+### Available Skills
+
+1. **generate_fastapi_route** - Automates CRUD boilerplate for FastAPI routes using SQLModel
+   - Usage: `generate_fastapi_route --model MyModel --operations create,read,update,delete`
+   - Parameters: model_name, operations (array of CRUD operations), model_fields
+
+2. **generate_nextjs_page** - Creates Next.js 16 App Router pages and components with Tailwind CSS styling
+   - Usage: `generate_nextjs_page --name MyPage --type server --styling tailwind`
+   - Parameters: name, type (server/client), styling framework, components
+
+3. **setup_neon_connection** - Standardizes database utility and session management for Neon Serverless PostgreSQL
+   - Usage: `setup_neon_connection --database-url postgresql://user:pass@host:port/db`
+   - Parameters: database_url, pool_size, timeout
+
+4. **apply_better_auth_middleware** - Implements JWT verification middleware for FastAPI endpoints
+   - Usage: `apply_better_auth_middleware --api-path /api/v1 --jwt-secret mysecret`
+   - Parameters: api_path, jwt_secret, algorithm, auth_routes
+
+### Validation
+- Skills can be validated using the script at `scripts/validate_skills.py`
+- Run `python3 scripts/validate_skills.py` to verify all skills are properly formatted
+- Unit tests for skills are located in `tests/unit/test_skills/`
+
+## Active Technologies
+- Python 3.12+, TypeScript/JavaScript (Next.js 15+) + FastAPI, SQLModel, Next.js 15+, Better Auth, Neon PostgreSQL, Pydantic, React Query/SWR (001-full-stack-web-app)
+- Neon Serverless PostgreSQL with SQLModel ORM (001-full-stack-web-app)
+- Python 3.12+, TypeScript/JavaScript (Next.js 15+) + FastAPI, SQLModel, Next.js, Better Auth, PyJWT, bcrypt (003-system-auth-alignment)
+- Neon Serverless PostgreSQL via SQLModel ORM (003-system-auth-alignment)
+- Python 3.12+, TypeScript/JavaScript (Next.js 15+) + FastAPI, SQLModel, Next.js 15+, Better Auth, Neon PostgreSQL, Pydantic, React Query/SWR + FastAPI, SQLModel, Next.js 15, Better Auth, Neon PostgreSQL, Jotai, bcrypt, PyJWT (004-fix-auth-errors)
+
+## Recent Changes
+- 001-full-stack-web-app: Added Python 3.12+, TypeScript/JavaScript (Next.js 15+) + FastAPI, SQLModel, Next.js 15+, Better Auth, Neon PostgreSQL, Pydantic, React Query/SWR

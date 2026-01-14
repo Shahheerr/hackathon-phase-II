@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "todo-cli-app"
-version = "0.1.0"
-description = "Phase I In-Memory Python Console Todo App"
+name = "full-stack-todo-app"
+version = "1.0.0"
+description = "Full-stack Todo application with Next.js frontend and FastAPI backend"
 readme = "README.md"
 requires-python = ">=3.12"
 classifiers = [
@@ -39,3 +39,6 @@ extend-ignore = [
     "E203",  # whitespace before ':'
     "W503",  # line break before binary operator
 ]
+
+[tool.uv.workspace]
+members = ["backend"]

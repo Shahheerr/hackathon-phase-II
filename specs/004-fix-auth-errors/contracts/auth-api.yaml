@@ -1,0 +1,113 @@
+# Authentication API Contracts
+
+## POST /api/v1/signup
+**Description**: Register a new user account
+
+### Request
+- **Content-Type**: application/json
+- **Body**:
+  ```json
+  {
+    "email": "user@example.com",
+    "password": "secure_password",
+    "name": "John Doe"
+  }
+  ```
+- **Validation**:
+  - Email must be valid format
+  - Password must be at least 8 characters (max 72 bytes for bcrypt)
+  - Name is optional
+
+### Response
+- **200 OK**: User successfully created
+  ```json
+  {
+    "success": true,
+    "user": {
+      "id": "user_id",
+      "email": "user@example.com",
+      "name": "John Doe"
+    },
+    "token": "jwt_token"
+  }
+  ```
+
+- **400 Bad Request**: Validation errors
+  ```json
+  {
+    "success": false,
+    "error": "Invalid input parameters",
+    "details": {
+      "email": "Invalid email format",
+      "password": "Password must be at least 8 characters"
+    }
+  }
+  ```
+
+- **409 Conflict**: User already exists
+  ```json
+  {
+    "success": false,
+    "error": "User already exists"
+  }
+  ```
+
+- **500 Internal Server Error**: Server error (previously occurring due to bcrypt issues)
+  ```json
+  {
+    "success": false,
+    "error": "Internal server error"
+  }
+  ```
+
+## POST /api/v1/login
+**Description**: Authenticate a user and return JWT token
+
+### Request
+- **Content-Type**: application/json
+- **Body**:
+  ```json
+  {
+    "email": "user@example.com",
+    "password": "secure_password"
+  }
+  ```
+
+### Response
+- **200 OK**: Login successful
+  ```json
+  {
+    "success": true,
+    "user": {
+      "id": "user_id",
+      "email": "user@example.com",
+      "name": "John Doe"
+    },
+    "token": "jwt_token"
+  }
+  ```
+
+- **400 Bad Request**: Invalid input
+- **401 Unauthorized**: Invalid credentials
+- **500 Internal Server Error**: Server error
+
+## GET /api/v1/session
+**Description**: Get current user session information
+
+### Request
+- **Authorization**: Bearer {jwt_token}
+
+### Response
+- **200 OK**: Session valid
+  ```json
+  {
+    "valid": true,
+    "user": {
+      "id": "user_id",
+      "email": "user@example.com",
+      "name": "John Doe"
+    }
+  }
+  ```
+
+- **401 Unauthorized**: Invalid/expired token

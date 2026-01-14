@@ -1,0 +1,25 @@
+[project]
+name = "full-stack-todo-backend"
+version = "1.0.0"
+description = "Full-stack Todo Application Backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.4",
+    "sqlmodel==0.0.22",
+    "pydantic==2.10.3",
+    "pydantic-settings==2.7.0",
+    "uvicorn[standard]==0.34.0",
+    "PyJWT>=2.8.0",
+    "passlib[bcrypt]==1.7.4",
+    "python-multipart==0.0.20",
+    "python-dotenv==1.0.1",
+    "asyncpg==0.30.0",
+    "psycopg2-binary==2.9.10",
+    "httpx==0.28.0",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

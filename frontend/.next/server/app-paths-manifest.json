@@ -1,0 +1,7 @@
+{
+  "/api/tasks/route": "app/api/tasks/route.js",
+  "/api/auth/[...auth]/route": "app/api/auth/[...auth]/route.js",
+  "/api/tasks/[id]/route": "app/api/tasks/[id]/route.js",
+  "/page": "app/page.js",
+  "/(dashboard)/tasks/page": "app/(dashboard)/tasks/page.js"
+}
